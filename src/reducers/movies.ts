@@ -1,32 +1,40 @@
-import { Reducer, Action } from "redux";
+import { ActionWithPayload, createReducer } from "../redux/utils";
 
 export interface Movie {
   id: number;
   title: string;
   popularity: number;
   overview: string;
+  image?: string;
 }
 
-interface MovieState {
+export interface MovieState {
   top: Movie[];
+  loading: boolean;
 }
 
 const initialState: MovieState = {
-  top: [
-    { id: 1, title: "Inseption", popularity: 98, overview: "Dreams..." },
-    { id: 2, title: "The Godfather", popularity: 93, overview: "Godfather..." },
-    { id: 3, title: "The Dark knight", popularity: 59, overview: "Batman..." },
-    {
-      id: 4,
-      title: "The Godfather Part II",
-      popularity: 78,
-      overview: "Godfather part 2...",
-    },
-  ],
+  top: [],
+  loading: false,
 };
 
-const moviesReducer: Reducer<MovieState, Action> = (state, action) => {
-  return initialState;
-};
+export const moviesLoaded = (movies: Movie[]) => ({
+  type: "movies/loaded",
+  payload: movies,
+});
+
+export const moviesLoading = () => ({ type: "movies/loading" });
+
+const moviesReducer = createReducer<MovieState>(initialState, {
+  "movies/loaded": (state, action: ActionWithPayload<Movie[]>) => {
+    return { ...state, top: action.payload, loading: false };
+  },
+  "movies/loading": (state, action) => {
+    return {
+      ...state,
+      loading: true,
+    };
+  },
+});
 
 export default moviesReducer;

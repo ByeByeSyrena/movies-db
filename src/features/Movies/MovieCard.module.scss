@@ -3,7 +3,7 @@
 .card {
   margin: 1rem;
   display: flex;
-  flex: 0 1 0;
+
   flex-direction: column;
   width: 300px;
 
@@ -15,8 +15,7 @@
   }
 
   .thumbnail {
-    max-height: 200px;
-    max-width: 200px;
+    max-width: 100%;
     border-top-right-radius: 5px;
     border-top-left-radius: 5px;
   }
