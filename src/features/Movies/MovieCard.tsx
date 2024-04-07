@@ -8,6 +8,7 @@ interface MovieCardProps {
   title: string;
   overview: string;
   popularity: number;
+  image?: string;
 }
 
 const MovieCard: React.FC<MovieCardProps> = ({
@@ -15,14 +16,11 @@ const MovieCard: React.FC<MovieCardProps> = ({
   title,
   overview,
   popularity,
+  image = "/movie-thumb.png",
 }) => {
   return (
     <div className={styles.card}>
-      <img
-        className={styles.thumbnail}
-        src={require("../../img/suit.jpg")}
-        alt="movie card"
-      />
+      <img className={styles.thumbnail} src={image} alt="movie card" />
       <div className={styles.content}>
         <Link to={`/movies/${id}`}>{title}</Link>
         <div className={styles.overview}>{overview}</div>

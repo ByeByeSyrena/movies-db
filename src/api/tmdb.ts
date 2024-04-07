@@ -1,19 +1,51 @@
-export async function getNowPlaying() {
+import configuration from "../configuration";
+
+async function get<TBody>(relativeUri: string): Promise<TBody> {
   const options = {
     method: "GET",
     headers: {
       accept: "application/json",
-      Authorization:
-        "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiNzdjYzg3Y2Y4ZWI3NTE3NGRlZWY3NjM2NTI5NWUyNyIsInN1YiI6IjY1MWJkN2FjNzQ1MDdkMDEzOTVhZmNjOSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.9zMsKGw8uNaZXX_LaOYCMmnbhNSf2pFYf0FsNN1NYuE",
+      Authorization: `Bearer ${configuration.token}`,
     },
   };
 
   const response = await fetch(
-    "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
+    `${configuration.apiUrl}/3${relativeUri}`,
     options
   );
 
-  const json = response.json();
+  const json: TBody = await response.json();
 
   return json;
 }
+
+export interface MovieDetails {
+  id: number;
+  title: string;
+  popularity: number;
+  overview: string;
+  backdrop_path?: string;
+}
+
+interface PageResponse<TResult> {
+  page: number;
+  results: TResult[];
+}
+
+interface Configuration {
+  images: { base_url: string };
+}
+
+export const client = {
+  async getConfiguration() {
+    return get<Configuration>("/configuration");
+  },
+
+  async getNowPlaying(): Promise<MovieDetails[]> {
+    const response = await get<PageResponse<MovieDetails>>(
+      "/movie/now_playing?language=en-US&page=1"
+    );
+
+    return response.results;
+  },
+};
