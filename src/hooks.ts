@@ -1,4 +1,6 @@
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "./store";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState, AppDispatch } from "./store";
 
-export const useAppDispatch = useDispatch<AppDispatch>;
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector = <TSelected>(selector: (state: RootState) => TSelected) =>
+  useSelector<RootState, TSelected>(selector);

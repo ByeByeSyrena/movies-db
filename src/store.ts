@@ -10,12 +10,7 @@ const store = createStore(rootReducer, composedEnchancer);
 
 export type AppDispatch = typeof store.dispatch;
 
-export type AppThunk<ReturnType> = ThunkAction<
-  ReturnType,
-  RootState,
-  undefined,
-  UnknownAction
->;
+export type AppThunk<ReturnType> = ThunkAction<ReturnType, RootState, undefined, UnknownAction>;
 
 export type RootState = ReturnType<typeof store.getState>;
 

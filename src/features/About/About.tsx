@@ -1,10 +1,16 @@
 import React from "react";
+import CountdownText from "./CountdownText";
+import Container from "@mui/material/Container";
+import CountdownVideo from "./CountdownVideo";
+import MapView from "./MapView";
 
 const About: React.FC = () => {
   return (
-    <div>
-      <p>Coming soon...</p>
-    </div>
+    <Container sx={{ py: 8 }} maxWidth="lg">
+      <CountdownText />
+      <CountdownVideo />
+      <MapView />
+    </Container>
   );
 };
 

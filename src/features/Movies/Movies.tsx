@@ -1,22 +1,28 @@
-import React, { useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import { connect } from "react-redux";
 import { RootState } from "../../store";
 import { fetchMovies, Movie } from "../../reducers/movies";
 import MovieCard from "./MovieCard";
 
-import { useAppDispatch } from "../../hooks";
+import { useAppDispatch, useAppSelector } from "../../hooks";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import LinearProgress from "@mui/material/LinearProgress";
 import Grid from "@mui/material/Grid";
+import { anonymousUser, AuthContext } from "../../redux/AuthContext";
 
 interface MoviesProps {
   movies: Movie[];
   loading: boolean;
 }
 
-const Movies: React.FC<MoviesProps> = ({ movies, loading }) => {
+const Movies: React.FC<MoviesProps> = () => {
   const dispatch = useAppDispatch();
+  const movies = useAppSelector((state) => state.movies.top);
+  const loading = useAppSelector((state) => state.movies.loading);
+
+  const { user } = useContext(AuthContext);
+  const loggedIn = user !== anonymousUser;
 
   useEffect(() => {
     dispatch(fetchMovies());
@@ -39,6 +45,7 @@ const Movies: React.FC<MoviesProps> = ({ movies, loading }) => {
                 overview={m.overview}
                 popularity={m.popularity}
                 image={m.image}
+                enableUserActions={loggedIn}
               />
             </Grid>
           ))}

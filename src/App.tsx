@@ -1,31 +1,11 @@
-import React from "react";
-import { Link as RouterLink, Outlet } from "react-router-dom";
-import { AppBar, CssBaseline, Toolbar, Link } from "@mui/material";
-import { LiveTvOutlined } from "@mui/icons-material";
+import React, { useState } from "react";
+import { Outlet } from "react-router-dom";
+import { CssBaseline } from "@mui/material";
 import { ThemeProvider } from "@emotion/react";
 import { createTheme } from "@mui/material/styles";
 import teal from "@mui/material/colors/teal";
-import Typography from "@mui/material/Typography";
-
-function HeaderLink({
-  children,
-  to,
-}: {
-  to: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      component={RouterLink}
-      to={to}
-      variant="button"
-      color="inherit"
-      sx={{ my: 1, mx: 1.5 }}
-    >
-      {children}
-    </Link>
-  );
-}
+import Bar from "./features/AppBar/AppBar";
+import { anonymousUser, AuthContext, AuthInfo } from "./redux/AuthContext";
 
 const defaultTheme = createTheme({
   palette: {
@@ -36,27 +16,31 @@ const defaultTheme = createTheme({
   },
 });
 
+const fakeAuth: AuthInfo = {
+  user: {
+    name: "Diana",
+  },
+};
+
 function App() {
+  const [auth, setAuth] = useState<AuthInfo>({ user: anonymousUser });
+
   return (
     <ThemeProvider theme={defaultTheme}>
       <CssBaseline />
-      <AppBar>
-        <Toolbar>
-          <LiveTvOutlined sx={{ mr: 2 }} />
-          <Typography variant="h6" color="inherit" noWrap>
-            The Movies DB
-          </Typography>
-          <nav>
-            <HeaderLink to="/">Home</HeaderLink>
-            <HeaderLink to="/about">About</HeaderLink>
-            <HeaderLink to="/movies">Movies</HeaderLink>
-          </nav>
-        </Toolbar>
-      </AppBar>
-      <main>
-        {" "}
-        <Outlet />
-      </main>
+      <AuthContext.Provider value={auth}>
+        <Bar
+          onLogin={() => {
+            setAuth(fakeAuth);
+          }}
+          onLogout={() => {
+            setAuth({ user: anonymousUser });
+          }}
+        />
+        <main>
+          <Outlet />
+        </main>
+      </AuthContext.Provider>
     </ThemeProvider>
   );
 }
